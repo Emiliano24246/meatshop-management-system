@@ -1,0 +1,27 @@
+# Java / Gradle / Maven
+target/
+build/
+.gradle/
+*.class
+
+# Android
+local.properties
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Env y secretos
+.env
+*.env
+*.jks
+*.keystore
+
+# OS
+.DS_Store
