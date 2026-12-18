@@ -5,9 +5,9 @@
 | Equipo | Para qué | Estado |
 | --- | --- | --- |
 | 2 tablets Android | App del mostrador: cobro, inventario, despiece | Por conseguir |
-| Báscula con salida de datos (USB/serial o Bluetooth) | Leer el peso automáticamente | Por elegir y comprar |
+| 2 básculas con salida de datos (USB/serial o Bluetooth), una en cada extremo del mostrador | Leer el peso automáticamente en ventas y despiece | Por elegir y comprar |
 | Impresora térmica de tickets de 80 mm (Bluetooth, ESC/POS) | Ticket con logo | Por comprar |
-| Báscula actual | Respaldo / mesa de corte; solo muestra el peso | Ya se tiene |
+| Báscula actual | Respaldo; solo muestra el peso | Ya se tiene |
 | Internet | Sincronizar con el backend | Ya se tiene |
 
 Alternativa a considerar: una terminal punto de venta con Android e impresora integrada en lugar de una de las tablets.

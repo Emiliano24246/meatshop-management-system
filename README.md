@@ -21,6 +21,7 @@ Lo distintivo: casi todo se vende **por peso**, y el sistema registra el **despi
 4. [Hardware](docs/04-hardware.md)
 5. [Arquitectura preliminar](docs/05-arquitectura-preliminar.md)
 6. [Etapas y siguientes pasos](docs/06-etapas.md)
+7. [Diseño de la etapa 1](docs/07-diseno-etapa1.md)
 
 ## Estado
 

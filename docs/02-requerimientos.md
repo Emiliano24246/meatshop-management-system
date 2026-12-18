@@ -24,7 +24,7 @@ Prioridad: **E1** = etapa 1 (MVP), **E2** = etapa 2, **E3** = etapa 3.
 | --- | --- | --- |
 | RF-10 | Pantalla de venta en la app Android, con cortes en tarjetas con foto y búsqueda rápida | E1 |
 | RF-11 | Peso leído automáticamente de la báscula; captura manual como respaldo. Total = kg × precio por kg | E1 |
-| RF-12 | Varias líneas por venta, subtotal, descuentos y total | E1 |
+| RF-12 | Varias líneas por venta y total (sin descuentos en la etapa 1, ver D-17) | E1 |
 | RF-13 | Cobro en efectivo (con cambio), terminal Mercado Pago o transferencia | E1 |
 | RF-14 | Ticket con diseño propio en impresora térmica de 80 mm: logo, fecha, quién cobró, líneas con peso y precio, total, folio | E1 |
 | RF-15 | Cancelación o devolución con autorización del dueño | E1 |
@@ -41,6 +41,7 @@ Prioridad: **E1** = etapa 1 (MVP), **E2** = etapa 2, **E3** = etapa 3.
 | RF-23 | Asignación al repartidor y vista del repartidor en celular | E2 |
 | RF-24 | Zona de cobertura: radio inicial de 4–5 km (unos 20 min en bicicleta) y costo de envío | E2 |
 | RF-26 | Seguimiento del repartidor en mapa | E3 |
+| RF-27 | Pedidos con productos de otros puestos del mercado (cremería, recaudería, verdura), sin inventario propio | E2 |
 
 ### 4. Tienda en línea y página web
 

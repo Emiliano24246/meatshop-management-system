@@ -18,11 +18,12 @@ Pago en línea con Mercado Pago, mapa del repartidor, historial de pedidos, expo
 ## Siguientes pasos inmediatos
 
 - [ ] Crear el repositorio en GitHub y subir esta documentación
-- [ ] Diseño detallado: modelo de datos (despiece e inventario), API, sincronización
-- [ ] Decidir monolito modular vs microservicios y registrarlo en `03-decisiones.md`
+- [x] Diseño del modelo de datos, despiece e inventario (`07-diseno-etapa1.md`)
+- [ ] Diseño de la API y del protocolo de sincronización
+- [x] Decidir monolito modular vs microservicios y registrarlo en `03-decisiones.md` (D-08)
 - [ ] Esqueleto del backend: Spring Boot, PostgreSQL con Docker Compose, Flyway, primer test con Testcontainers
 - [ ] CI con GitHub Actions (build + tests)
 - [ ] Esqueleto de la app Android
-- [ ] Conseguir el manual de comunicación de una báscula candidata y comprar una para probar
+- [ ] Conseguir el manual de comunicación de una báscula candidata y comprar una para probar (después, la segunda)
 - [ ] Comprar impresora térmica de 80 mm y probar impresión ESC/POS desde Android
 - [ ] Logo y fotos de los cortes
