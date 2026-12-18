@@ -118,3 +118,12 @@ Cada decisión con su contexto. Si una cambia, se marca como reemplazada y se ag
 ### D-20. Salidas de efectivo durante el turno
 **Contexto:** a veces se paga desde la caja una entrega (chicharrón) o un gasto (comida de empleados). El efectivo que se retira después del corte queda fuera del turno.
 **Decisión:** toda salida de efectivo durante el turno se registra con categoría (`SUPPLIER_PAYMENT`, `EXPENSE`, `OTHER`) y motivo. Al registrar una compra se puede marcar "pagada desde caja" y la salida se crea sola. Lo que se retira después del corte no se registra en la etapa 1.
+
+### D-21. Se guardan los hechos; lo demás se deriva
+**Contexto:** los registros de una tablet sin internet llegan tarde y fuera de orden. Lo que se calcula al recibirlos (diferencia de un conteo, costo de una venta) queda mal si después llega algo con fecha anterior.
+**Decisión:** el conteo físico es un punto de control (stock = último conteo + movimientos posteriores por `occurred_at`) y no genera movimientos. Los costos se calculan al consultar, recorriendo los movimientos por `occurred_at`; solo las compras guardan valor.
+**Consecuencia:** el orden de llegada no importa. Si el cálculo se vuelve lento, se agrega una caché que se invalida al llegar un registro con fecha anterior.
+
+### D-22. Maven con Maven Wrapper
+**Decisión:** el backend se construye con Maven, usando Maven Wrapper (`mvnw`) para que cualquiera (y la CI) compile con la misma versión sin instalar Maven.
+**Alternativa descartada:** Gradle. Funciona igual de bien, pero Maven es lo más común en proyectos Spring empresariales.

@@ -49,7 +49,7 @@ Una plantilla dice "de una pierna de puerco normalmente sale codillo, bola, pulp
 ## 4. Inventario
 
 ### Libro de movimientos: `inventory_movements`
-El stock de un producto es la suma de `quantity` de sus movimientos.
+El stock de un producto es su **último conteo físico más los movimientos ocurridos después** (`occurred_at` posterior al conteo). Si nunca se ha contado, es la suma de todos sus movimientos. Ver D-21.
 
 | Columna | Nota |
 | --- | --- |
@@ -57,9 +57,9 @@ El stock de un producto es la suma de `quantity` de sus movimientos.
 | `product_id` | |
 | `type` | ver tabla abajo |
 | `quantity` | Con signo: + entra, − sale |
-| `value_cents` | Valor a costo del movimiento (para el costo promedio) |
+| `value_cents` | Solo en entradas cuyo costo es un dato (compras). El costo de todo lo demás se calcula al consultar (D-21) |
 | `occurred_at`, `user_id`, `device_id` | Cuándo, quién y desde dónde |
-| `source_type`, `source_id` | Qué lo originó (compra, despiece, venta, ajuste, conteo) |
+| `source_type`, `source_id` | Qué lo originó (compra, despiece, venta, ajuste) |
 
 | `type` | Signo | Origen |
 | --- | --- | --- |
@@ -69,7 +69,8 @@ El stock de un producto es la suma de `quantity` de sus movimientos.
 | `SALE` | − | Línea de venta |
 | `SALE_CANCELLED` | + | Cancelación de esa venta (revierte el movimiento) |
 | `ADJUSTMENT` | ± | Ajuste con motivo: `WASTE`, `DAMAGED`, `FOUND`, `OTHER` (RF-05) |
-| `COUNT` | ± | Diferencia encontrada en un conteo físico |
+
+El conteo físico no genera movimientos: es un punto de control (ver abajo).
 
 La merma del despiece (hueso, grasa, sebo, piel) **no es un movimiento**: esa carne nunca entra al stock. Se calcula como entradas − salidas.
 
@@ -109,9 +110,17 @@ Las tres opciones usan tablas que ya existen; no hace falta un mecanismo aparte.
 
 ### Conteo físico: `stock_counts` y `stock_count_lines` (D-12)
 - `stock_counts`: `id`, `counted_at`, `user_id`.
-- `stock_count_lines`: `count_id`, `product_id`, `expected_quantity`, `counted_quantity`. La diferencia genera un movimiento `COUNT`.
+- `stock_count_lines`: `count_id`, `product_id`, `counted_quantity`.
 
-El conteo semanal atrapa la merma por secado y por recortes al cortar bisteces.
+Un conteo es un **punto de control** (D-21): a partir de su hora, el stock de ese producto parte de lo contado. La diferencia del conteo no se guarda; se calcula al consultar:
+
+```
+diferencia = contado − (conteo anterior + movimientos entre los dos conteos)
+```
+
+Así, si una venta hecha sin internet llega después del conteo pero ocurrió antes, cae antes del punto de control y no descuadra nada.
+
+El conteo semanal atrapa la merma por secado y por recortes al cortar bisteces; esa merma es la diferencia negativa.
 
 ## 5. Costo y rendimiento (D-11, RF-09)
 
@@ -122,6 +131,8 @@ costo_promedio = valor_en_stock / cantidad_en_stock
 ```
 
 Las salidas (venta, despiece, merma) se valúan al costo promedio vigente. Si el stock queda en cero o negativo, se usa el último costo conocido.
+
+Este cálculo se hace **al consultar**, recorriendo los movimientos del producto en orden de `occurred_at` (D-21). No se guarda al recibir cada registro, porque un registro que llega tarde cambiaría el resultado.
 
 **Un despiece:**
 ```

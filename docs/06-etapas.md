@@ -19,7 +19,7 @@ Pago en línea con Mercado Pago, mapa del repartidor, historial de pedidos, expo
 
 - [ ] Crear el repositorio en GitHub y subir esta documentación
 - [x] Diseño del modelo de datos, despiece e inventario (`07-diseno-etapa1.md`)
-- [ ] Diseño de la API y del protocolo de sincronización
+- [x] Diseño de la API y del protocolo de sincronización (`08-api-sincronizacion.md`)
 - [x] Decidir monolito modular vs microservicios y registrarlo en `03-decisiones.md` (D-08)
 - [ ] Esqueleto del backend: Spring Boot, PostgreSQL con Docker Compose, Flyway, primer test con Testcontainers
 - [ ] CI con GitHub Actions (build + tests)
