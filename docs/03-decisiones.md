@@ -127,3 +127,19 @@ Cada decisión con su contexto. Si una cambia, se marca como reemplazada y se ag
 ### D-22. Maven con Maven Wrapper
 **Decisión:** el backend se construye con Maven, usando Maven Wrapper (`mvnw`) para que cualquiera (y la CI) compile con la misma versión sin instalar Maven.
 **Alternativa descartada:** Gradle. Funciona igual de bien, pero Maven es lo más común en proyectos Spring empresariales.
+
+### D-23. Stack del backend
+**Decisión:**
+
+| Pieza | Elección | Por qué |
+| --- | --- | --- |
+| Lenguaje | Java 25 (LTS) | La LTS vigente; reemplaza a Java 21 que decía el README |
+| Framework | Spring Boot 4.2 | Versión estable actual |
+| Base de datos | PostgreSQL 18 | Madura y soportada por servicios administrados (AWS RDS); la 19 es muy reciente |
+| Migraciones | Flyway | El esquema vive en SQL versionado; Hibernate solo valida (`ddl-auto=validate`) |
+| Módulos | Spring Modulith | Un test verifica los límites entre módulos (D-08). Más adelante, su registro de eventos sirve como Transactional Outbox entre módulos |
+| Documentación de API | springdoc-openapi | Swagger UI generado desde el código |
+| Tests | JUnit 5 + Testcontainers | Tests de integración contra PostgreSQL real, no H2 |
+| Desarrollo local | Docker Compose | Spring Boot levanta la base sola al arrancar |
+
+**Pendiente:** el registro de eventos de Modulith (y su tabla) se agrega cuando aparezca el primer evento entre módulos (`SaleRecorded`).

@@ -8,7 +8,7 @@ Lo distintivo: casi todo se vende **por peso**, y el sistema registra el **despi
 
 | Carpeta | Qué es | Tecnología | Etapa |
 | --- | --- | --- | --- |
-| `backend/` | API, reglas de negocio y base de datos | Java 21, Spring Boot, PostgreSQL | 1 |
+| `backend/` | API, reglas de negocio y base de datos | Java 25, Spring Boot 4, PostgreSQL 18 | 1 |
 | `android/` | App del mostrador: cobro, báscula, ticket, inventario, despiece | Android nativo, Kotlin | 1 |
 | `web/` | Tienda en línea y página pública de Rosita | Por definir | 2 |
 | `docs/` | Visión, requerimientos, decisiones, hardware y arquitectura | Markdown | — |

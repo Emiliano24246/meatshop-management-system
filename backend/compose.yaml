@@ -1,0 +1,17 @@
+# Base de datos para desarrollo local.
+# Spring Boot la levanta sola al arrancar la app (spring-boot-docker-compose)
+# y configura la conexión; no hace falta poner la URL en application.properties.
+services:
+  postgres:
+    image: 'postgres:18-alpine'
+    environment:
+      - 'POSTGRES_DB=rosita'
+      - 'POSTGRES_USER=rosita'
+      - 'POSTGRES_PASSWORD=rosita' # solo desarrollo local
+    ports:
+      - '5432:5432'
+    volumes:
+      - 'rosita-db:/var/lib/postgresql'
+
+volumes:
+  rosita-db:
