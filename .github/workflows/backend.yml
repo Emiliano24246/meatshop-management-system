@@ -12,6 +12,8 @@ on:
     paths:
       - 'backend/**'
       - '.github/workflows/backend.yml'
+  # Permite correrla a mano desde la pestaña Actions.
+  workflow_dispatch:
 
 # Permisos mínimos: solo leer el código.
 permissions:
