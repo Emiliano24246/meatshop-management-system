@@ -1,5 +1,7 @@
 # Rosita: sistema para Carnicería y Tocinería Rosita
 
+[![Backend CI](https://github.com/Emiliano24246/meatshop-management-system/actions/workflows/backend.yml/badge.svg)](https://github.com/Emiliano24246/meatshop-management-system/actions/workflows/backend.yml)
+
 Sistema de punto de venta, inventario con despiece y pedidos a domicilio para una carnicería real en un mercado de la Ciudad de México.
 
 Lo distintivo: casi todo se vende **por peso**, y el sistema registra el **despiece de cada media res** para calcular rendimiento, merma y costo real por kilo vendible.

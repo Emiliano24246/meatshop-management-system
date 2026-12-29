@@ -22,7 +22,7 @@ Pago en línea con Mercado Pago, mapa del repartidor, historial de pedidos, expo
 - [x] Diseño de la API y del protocolo de sincronización (`08-api-sincronizacion.md`)
 - [x] Decidir monolito modular vs microservicios y registrarlo en `03-decisiones.md` (D-08)
 - [x] Esqueleto del backend: Spring Boot, PostgreSQL con Docker Compose, Flyway, primer test con Testcontainers
-- [ ] CI con GitHub Actions (build + tests)
+- [x] CI con GitHub Actions (build + tests): `.github/workflows/backend.yml`
 - [ ] Esqueleto de la app Android
 - [ ] Conseguir el manual de comunicación de una báscula candidata y comprar una para probar (después, la segunda)
 - [ ] Comprar impresora térmica de 80 mm y probar impresión ESC/POS desde Android
