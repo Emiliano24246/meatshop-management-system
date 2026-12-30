@@ -31,7 +31,7 @@ Regla: un módulo no lee las tablas de otro. Por ejemplo, `sales` no escribe en 
 | `id` | uuid | |
 | `name` | text | "Bola de puerco", "Costilla de res" |
 | `animal` | text | `BEEF`, `PORK` |
-| `sale_unit` | text | `KG` o `PIECE` |
+| `sale_unit` | text | `KG` o `PIECE`. No cambia después de crear el producto (D-24) |
 | `price_cents` | bigint | Por kg o por pieza |
 | `sellable` | boolean | Una pierna entera puede estar en stock sin venderse en el mostrador |
 | `photo_url`, `description` | text | Opcionales |

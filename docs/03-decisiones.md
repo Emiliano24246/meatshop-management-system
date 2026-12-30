@@ -143,3 +143,9 @@ Cada decisión con su contexto. Si una cambia, se marca como reemplazada y se ag
 | Desarrollo local | Docker Compose | Spring Boot levanta la base sola al arrancar |
 
 **Pendiente:** el registro de eventos de Modulith (y su tabla) se agrega cuando aparezca el primer evento entre módulos (`SaleRecorded`).
+
+### D-24. Reglas del catálogo
+**Decisión:**
+- **La unidad de venta no cambia** después de crear el producto. Las cantidades de sus movimientos están en gramos o en piezas según esa unidad; cambiarla volvería absurdo el historial. Si se capturó mal, se da de baja y se crea otro producto.
+- **El nombre no es único.** Dos tablets sin internet podrían crear el mismo corte; por D-13 eso no se rechaza. Los duplicados se resuelven dando de baja uno.
+- **El historial de precios incluye el precio inicial** y solo crece cuando el precio cambia.
