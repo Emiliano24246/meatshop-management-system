@@ -149,3 +149,11 @@ Cada decisión con su contexto. Si una cambia, se marca como reemplazada y se ag
 - **La unidad de venta no cambia** después de crear el producto. Las cantidades de sus movimientos están en gramos o en piezas según esa unidad; cambiarla volvería absurdo el historial. Si se capturó mal, se da de baja y se crea otro producto.
 - **El nombre no es único.** Dos tablets sin internet podrían crear el mismo corte; por D-13 eso no se rechaza. Los duplicados se resuelven dando de baja uno.
 - **El historial de precios incluye el precio inicial** y solo crece cuando el precio cambia.
+
+### D-25. Credenciales y primer dueño
+**Decisión:**
+- Todos los usuarios tienen PIN de 4 a 6 dígitos. Solo el dueño tiene usuario y contraseña (mínimo 8 caracteres, máximo 72 bytes porque bcrypt ignora lo demás). La base lo garantiza con un `CHECK`.
+- Contraseñas y PIN se guardan solo como hash con bcrypt mediante `DelegatingPasswordEncoder`: el prefijo `{bcrypt}` permite cambiar de algoritmo sin invalidar hashes viejos.
+- El usuario se guarda en minúsculas: "Roberto" y "roberto" son el mismo.
+- El primer dueño se crea al arrancar si no hay usuarios, con las variables `ROSITA_BOOTSTRAP_OWNER_NAME`, `_USERNAME`, `_PASSWORD` y `_PIN`.
+**Alternativa descartada:** crear el dueño en una migración de Flyway; su contraseña quedaría en el repositorio, que es público.

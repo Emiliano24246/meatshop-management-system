@@ -21,6 +21,8 @@ Hay dos tipos de credencial:
 | **Token de dispositivo** | Cada tablet | Sincronizar y leer. Larga duración, revocable |
 | **Sesión de dueño** (JWT corto, 15 min) | El dueño, con usuario y contraseña | Administración: registrar tablets, gestionar usuarios |
 
+**Ninguna de las dos bloquea la venta.** El token de dispositivo no caduca; los 15 minutos son solo para administración, que se hace rara vez (registrar una tablet, dar de alta un usuario). Si caducan a la mitad, el dueño vuelve a poner su contraseña.
+
 **Registro de una tablet (una sola vez, con internet):**
 1. El dueño inicia sesión en la tablet nueva con usuario y contraseña → `POST /api/v1/auth/login` → JWT.
 2. `POST /api/v1/devices` con el nombre ("Mostrador izquierdo"). El servidor responde con el `deviceId`, la letra del folio (`A`) con su último consecutivo, y un **token de dispositivo** aleatorio.
@@ -28,7 +30,7 @@ Hay dos tipos de credencial:
 
 Si roban una tablet, el dueño la revoca (`DELETE /api/v1/devices/{id}`) y su token deja de servir.
 
-**Quién está usando la tablet:** en el mostrador se elige el usuario y se teclea su PIN, que se valida localmente (funciona sin internet). Cada registro lleva el `userId`; el servidor confía en él porque viene de un dispositivo autenticado, y verifica el rol cuando la acción lo requiere (por ejemplo, solo el dueño autoriza cancelaciones).
+**Quién está usando la tablet:** en el mostrador se elige el usuario y se teclea su PIN, que se valida localmente (funciona sin internet). El usuario activo no se cierra solo: queda hasta que alguien toque "cambiar usuario". Las acciones delicadas (cancelar una venta) piden el PIN del dueño cada vez. Cada registro lleva el `userId`; el servidor confía en él porque viene de un dispositivo autenticado, y verifica el rol cuando la acción lo requiere (por ejemplo, solo el dueño autoriza cancelaciones).
 
 > Límite conocido: el hash de un PIN de 4–6 dígitos que vive en la tablet se puede romper por fuerza bruta si alguien extrae la base de datos. Protege contra uso casual, no contra un atacante con la tablet en la mano. Es aceptable aquí: las tablets están fijas en el mostrador y se pueden revocar.
 

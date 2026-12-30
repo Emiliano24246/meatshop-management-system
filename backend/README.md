@@ -19,6 +19,19 @@ Maven no hace falta: se usa el wrapper (`mvnw`).
 
 En Windows, `mvnw.cmd` en lugar de `./mvnw`.
 
+### Primer dueño
+
+La primera vez que arranca con la base vacía, crea al dueño con estas variables de entorno (D-25). Si ya hay usuarios, se ignoran.
+
+| Variable | Ejemplo |
+| --- | --- |
+| `ROSITA_BOOTSTRAP_OWNER_NAME` | `Roberto` |
+| `ROSITA_BOOTSTRAP_OWNER_USERNAME` | `roberto` |
+| `ROSITA_BOOTSTRAP_OWNER_PASSWORD` | mínimo 8 caracteres |
+| `ROSITA_BOOTSTRAP_OWNER_PIN` | 4 a 6 dígitos |
+
+Nunca se ponen en archivos del repositorio.
+
 Con la app arriba:
 
 - Salud: <http://localhost:8080/actuator/health>
